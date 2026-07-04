@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: ticket
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ticket
+    username: ticket
+    password: ticket
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
