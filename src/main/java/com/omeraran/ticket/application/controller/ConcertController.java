@@ -5,6 +5,7 @@ import com.omeraran.ticket.application.dto.concert.ConcertResponse;
 import com.omeraran.ticket.application.service.ConcertService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +25,7 @@ public class ConcertController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public ConcertResponse create(@RequestBody ConcertCreateRequest request) {
+	public ConcertResponse create(@Valid @RequestBody ConcertCreateRequest request) {
 		return concertService.create(request);
 	}
 

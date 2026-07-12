@@ -5,6 +5,7 @@ import com.omeraran.ticket.application.dto.ticket.TicketResponse;
 import com.omeraran.ticket.application.service.TicketService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +24,7 @@ public class TicketController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public TicketResponse purchase(@RequestBody TicketCreateRequest request) {
+	public TicketResponse purchase(@Valid @RequestBody TicketCreateRequest request) {
 		return ticketService.purchase(request);
 	}
 

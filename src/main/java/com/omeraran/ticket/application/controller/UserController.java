@@ -5,6 +5,7 @@ import com.omeraran.ticket.application.dto.user.UserResponse;
 import com.omeraran.ticket.application.service.UserService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,7 +25,7 @@ public class UserController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public UserResponse create(@RequestBody UserCreateRequest request) {
+	public UserResponse create(@Valid @RequestBody UserCreateRequest request) {
 		return userService.create(request);
 	}
 
